@@ -1,0 +1,111 @@
+# OTel Demo Full Ground Truth（独立于评估实现维护，方案 §9.1）。
+# 静态事实来自仓库随附清单 benchmarks/target_systems/otel_demo_full/manifests/，
+# 由脚本解析核实（replicas / probes / resources）；首次在真实集群运行后需用
+# observed 配置复核一次。pending_review 条目不参与指标计算。
+# 冻结版本: v1 (2026-12-02)
+
+# --- 已由随附清单核实的缺陷：SCA-001 单副本无 HPA ---
+- {contract_id: SCA-001, target: accounting, expected_state: VIOLATED, status: confirmed,
+   rationale: "deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-accounting.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: ad, expected_state: VIOLATED, status: confirmed,
+   rationale: "deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-ad.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: cart, expected_state: VIOLATED, status: confirmed,
+   rationale: "关键业务服务，deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-cart.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: chatbot, expected_state: VIOLATED, status: confirmed,
+   rationale: "deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-chatbot.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: checkout, expected_state: VIOLATED, status: confirmed,
+   rationale: "关键业务服务，deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-checkout.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: currency, expected_state: VIOLATED, status: confirmed,
+   rationale: "关键业务服务，deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-currency.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: email, expected_state: VIOLATED, status: confirmed,
+   rationale: "deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-email.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: fraud-detection, expected_state: VIOLATED, status: confirmed,
+   rationale: "deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-fraud-detection.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: frontend, expected_state: VIOLATED, status: confirmed,
+   rationale: "关键业务服务，deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-frontend.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: frontend-proxy, expected_state: VIOLATED, status: confirmed,
+   rationale: "deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-frontend-proxy.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: payment, expected_state: VIOLATED, status: confirmed,
+   rationale: "关键业务服务，deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-payment.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: product-catalog, expected_state: VIOLATED, status: confirmed,
+   rationale: "关键业务服务，deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-product-catalog.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: quote, expected_state: VIOLATED, status: confirmed,
+   rationale: "deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-quote.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: recommendation, expected_state: VIOLATED, status: confirmed,
+   rationale: "deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-recommendation.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+- {contract_id: SCA-001, target: shipping, expected_state: VIOLATED, status: confirmed,
+   rationale: "关键业务服务，deployment 副本数=1 且命名空间无 HPA，无法水平扩展", verification: "shipped manifests deployment-shipping.yaml (replicas=1, no HPA), parsed 2026-12-02"}
+
+# --- 已由随附清单核实的缺陷：RES-004 缺少健康探针 ---
+- {contract_id: RES-004, target: accounting, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-accounting.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: ad, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-ad.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: cart, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-cart.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: chatbot, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-chatbot.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: checkout, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-checkout.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: currency, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-currency.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: email, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-email.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: fraud-detection, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-fraud-detection.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: frontend, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-frontend.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: frontend-proxy, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-frontend-proxy.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: payment, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-payment.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: product-catalog, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-product-catalog.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: quote, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-quote.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: recommendation, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-recommendation.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+- {contract_id: RES-004, target: shipping, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未配置 readiness/liveness 探针，Pod 故障后无法自动恢复可用性", verification: "shipped manifests deployment-shipping.yaml (no readinessProbe/livenessProbe), parsed 2026-12-02"}
+
+# --- 已由随附清单核实的缺陷：SCA-002 缺少资源 requests ---
+- {contract_id: SCA-002, target: accounting, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-accounting.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: ad, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-ad.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: cart, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-cart.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: chatbot, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-chatbot.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: checkout, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-checkout.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: currency, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-currency.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: email, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-email.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: fraud-detection, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-fraud-detection.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: frontend, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-frontend.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: frontend-proxy, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-frontend-proxy.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: payment, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-payment.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: product-catalog, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-product-catalog.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: quote, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-quote.yaml (limits present, requests absent), parsed 2026-12-02"}
+- {contract_id: SCA-002, target: shipping, expected_state: VIOLATED, status: confirmed,
+   rationale: "容器未声明 resources.requests，调度器无法保证资源、负载下易受邻居干扰", verification: "shipped manifests deployment-shipping.yaml (limits present, requests absent), parsed 2026-12-02"}
+
+# --- 已由随附清单核实的合规项 ---
+- {contract_id: SCA-002, target: recommendation, expected_state: COMPLIANT, status: confirmed,
+   rationale: "容器同时声明了 requests 与 limits", verification: "shipped manifests deployment-recommendation.yaml, parsed 2026-12-02"}
+
+# --- 待动态验证/专家评审（不参与指标计算） ---
+- {contract_id: RES-005, target: frontend, expected_state: VIOLATED, status: pending_review,
+   rationale: "关键服务下游依赖故障时缺少舱壁/降级隔离，可能击穿上游 SLO（需混沌实验证实）", verification: "待 ChaosBlade 受控实验"}
+- {contract_id: RES-005, target: checkout, expected_state: VIOLATED, status: pending_review,
+   rationale: "关键服务下游依赖故障时缺少舱壁/降级隔离，可能击穿上游 SLO（需混沌实验证实）", verification: "待 ChaosBlade 受控实验"}
+- {contract_id: CONS-001, target: payment, expected_state: VIOLATED, status: pending_review,
+   rationale: "charge 写操作标注 idempotent=false，重试可能重复扣款（需 business_invariant Oracle 动态证实）", verification: "待实验；依据 benchmarks/systems/otel_demo_full.yaml write_operations"}
