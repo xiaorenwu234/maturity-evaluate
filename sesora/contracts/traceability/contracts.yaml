@@ -1,0 +1,196 @@
+# Traceability 维度契约（Git 仓库追踪与分析成熟度，9 条）
+# 工程过程：SCM-001~005；GitOps 可追溯：SCM-006~007；变更历史分析：SCM-008~009。
+# 全部为静态契约（actions 为空 -> 确定性判定直接出 Finding，不进实验闭环）。
+id: SCM-001
+name: Repository Version Control Baseline
+dimension: traceability
+severity: medium
+applicability:
+  requires: []
+static_check: repo_baseline
+static_evidence: [repo_metadata]
+hypothesis:
+  statement: >
+    Shallow history, missing remotes or a dirty working tree break
+    change traceability of the assessed source snapshot.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+---
+id: SCM-002
+name: Commit Message Hygiene
+dimension: traceability
+severity: low
+applicability:
+  requires: []
+static_check: commit_message_hygiene
+static_evidence: [commit_history]
+check_params: {"min_conventional_ratio": 0.5, "max_short_message_ratio": 0.3}
+hypothesis:
+  statement: >
+    Unstructured or empty commit messages prevent reconstructing why
+    a change was made when diagnosing regressions.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+---
+id: SCM-003
+name: Branch And Release Management
+dimension: traceability
+severity: medium
+applicability:
+  requires: []
+static_check: branch_release_management
+static_evidence: [repo_metadata, release_management]
+check_params: {"max_commits_since_tag": 100}
+hypothesis:
+  statement: >
+    Missing or stale release tags make it impossible to map a deployed
+    version back to a named repository release.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+---
+id: SCM-004
+name: CI Pipeline Configuration
+dimension: traceability
+severity: high
+applicability:
+  requires: []
+static_check: ci_pipeline_present
+static_evidence: [ci_configuration]
+hypothesis:
+  statement: >
+    Without tracked CI pipelines, changes reach deployment without
+    automated build and test gates.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+---
+id: SCM-005
+name: Repository Hygiene And Secret Exposure
+dimension: traceability
+severity: high
+applicability:
+  requires: []
+static_check: repo_hygiene
+static_evidence: [repo_hygiene]
+hypothesis:
+  statement: >
+    Tracked credentials, oversized binaries or a missing .gitignore
+    leak secrets and bloat repository history.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+---
+id: SCM-006
+name: Deployed Image Commit Traceability
+dimension: traceability
+severity: high
+applicability:
+  requires: []
+static_check: image_commit_traceability
+static_evidence: [container_image, repo_metadata]
+check_params: {"sha_min_len": 7}
+hypothesis:
+  statement: >
+    Deployed image tags that resolve to no git tag or commit break the
+    chain from running workload back to source revision.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+---
+id: SCM-007
+name: GitOps Single Source Of Truth
+dimension: traceability
+severity: high
+applicability:
+  requires: []
+static_check: gitops_single_source
+static_evidence: [gitops_manifest_source, container_image]
+hypothesis:
+  statement: >
+    Deployment manifests outside git or cluster workloads absent from
+    git manifests mean the repository is not the single source of truth.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+---
+id: SCM-008
+name: Change Hotspot Concentration
+dimension: traceability
+severity: medium
+applicability:
+  requires: []
+static_check: change_hotspot_concentration
+static_evidence: [change_hotspots, commit_history]
+check_params: {"top_file_share": 0.2, "top_author_share": 0.8, "min_commits": 20}
+hypothesis:
+  statement: >
+    Changes concentrated in a single hotspot file or author indicate
+    fragile modules and knowledge bus-factor risk.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+---
+id: SCM-009
+name: Service Maintenance Activity
+dimension: traceability
+severity: medium
+applicability:
+  requires: []
+static_check: service_maintenance_activity
+static_evidence: [change_hotspots]
+check_params: {"stale_days": 180, "min_repo_commits": 10}
+hypothesis:
+  statement: >
+    Critical service source left untouched while the repository stays
+    active signals unmaintained modules in the delivery chain.
+  missing_evidence: []
+verification:
+  actions: []
+  workload: none
+oracle:
+  type: static_only
+  metrics: {}
+states: [COMPLIANT, VIOLATED, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]

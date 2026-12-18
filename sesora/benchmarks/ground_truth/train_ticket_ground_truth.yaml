@@ -1,0 +1,49 @@
+# TrainTicket Ground Truth（独立于评估实现维护，方案 §9.1）。
+# 仓库未随附 TrainTicket 清单，以下条目均基于系统画像
+# (benchmarks/systems/train_ticket.yaml) 的预期状态标注为 pending_review，
+# 不参与指标计算。首次在真实集群运行 benchmarks/target_systems/train_ticket/expose.sh
+# 导出 live manifests 后，应复核并将核实无误的条目改为 status: confirmed。
+# 冻结版本: v1 (2026-12-02)
+
+# --- 待清单核实：单副本无 HPA（SCA-001）---
+- {contract_id: SCA-001, target: ts-gateway-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "预期单副本且无 HPA（TrainTicket 默认部署形态），需 live manifests 复核",
+   verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-001, target: ts-order-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "预期单副本且无 HPA", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-001, target: ts-order-other-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "预期单副本且无 HPA", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-001, target: ts-admin-order-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "预期单副本且无 HPA", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-001, target: ts-payment-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "预期单副本且无 HPA", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-001, target: ts-inside-payment-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "预期单副本且无 HPA", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-001, target: ts-wait-order-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "预期单副本且无 HPA", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-001, target: ts-preserve-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "预期单副本且无 HPA", verification: "待 expose.sh 导出 manifests 后确认"}
+
+# --- 待清单核实：健康探针（RES-004）---
+- {contract_id: RES-004, target: ts-gateway-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "待确认是否配置 readiness/liveness 探针", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: RES-004, target: ts-order-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "待确认是否配置 readiness/liveness 探针", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: RES-004, target: ts-payment-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "待确认是否配置 readiness/liveness 探针", verification: "待 expose.sh 导出 manifests 后确认"}
+
+# --- 待清单核实：资源 requests/limits（SCA-002）---
+- {contract_id: SCA-002, target: ts-gateway-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "待确认容器是否声明 resources.requests/limits", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-002, target: ts-order-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "待确认容器是否声明 resources.requests/limits", verification: "待 expose.sh 导出 manifests 后确认"}
+- {contract_id: SCA-002, target: ts-payment-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "待确认容器是否声明 resources.requests/limits", verification: "待 expose.sh 导出 manifests 后确认"}
+
+# --- 待动态验证：写操作幂等（CONS-001）---
+- {contract_id: CONS-001, target: ts-payment-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "charge 写操作标注 idempotent=unknown，重试幂等性未证实",
+   verification: "待 business_invariant Oracle 动态实验；依据 train_ticket.yaml write_operations"}
+- {contract_id: CONS-001, target: ts-inside-payment-service, expected_state: VIOLATED, status: pending_review,
+   rationale: "charge 写操作标注 idempotent=unknown，重试幂等性未证实",
+   verification: "待 business_invariant Oracle 动态实验；依据 train_ticket.yaml write_operations"}
