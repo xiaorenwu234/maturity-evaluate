@@ -1,0 +1,60 @@
+# TrainTicket 冻结 SLO（RQ5 跨系统评估，实验前确定）
+# 覆盖关键交易链路服务 + 网关；其余 40+ 服务沿用 global 默认。
+# 阈值依据 TrainTicket 演示规模（Spring Cloud，单副本）设定，首次运行后可按实测收紧。
+global:
+  restart_max: 0
+  recovery_time_s_max: 90
+  amplification_max: 3.0
+  invariant_violations_max: 0
+  broken_trace_ratio_max: 0.05
+  error_signal_required: true
+  metric_series_required: true
+  localization_accuracy_min: 0.7
+  scaling_gain_min: 1.5
+
+services:
+  ts-gateway-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 3000
+  ts-order-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 3000
+  ts-order-other-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 3000
+  ts-admin-order-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 3000
+  ts-payment-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 3000
+  ts-inside-payment-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 3000
+  ts-wait-order-service:
+    error_rate_max: 0.02
+    p99_latency_ms_max: 3000
+  ts-preserve-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 3000
+  ts-travel-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 2000
+  ts-travel2-service:
+    error_rate_max: 0.02
+    p99_latency_ms_max: 2000
+  ts-route-service:
+    error_rate_max: 0.02
+    p99_latency_ms_max: 2000
+  ts-seat-service:
+    error_rate_max: 0.02
+    p99_latency_ms_max: 2000
+  ts-user-service:
+    error_rate_max: 0.01
+    p99_latency_ms_max: 2000
+  ts-auth-service:
+    error_rate_max: 0.02
+    p99_latency_ms_max: 2000
+  ts-ui-dashboard:
+    error_rate_max: 0.05
+    p99_latency_ms_max: 3000
